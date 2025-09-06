@@ -20,7 +20,7 @@ const VirtualList = <T,>({
   overscan = 1,
   render,
 }: VirtualListProps<T>) => {
-  const listRef = useRef<HTMLDivElement>(null)
+  const viewportRef = useRef<HTMLDivElement>(null)
   const [scrollTop, setScrollTop] = useState(0)
   const totalHeight = items.length * itemHeight
 
@@ -40,13 +40,15 @@ const VirtualList = <T,>({
         <div>Offset Y: {offsetY}</div>
       </div>
       <div
-        ref={listRef}
+        id="viewport"
+        ref={viewportRef}
         style={{ height: viewportHeight, overflow: 'auto' }}
         className="border border-red-500"
         onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
       >
-        <div style={{ height: totalHeight, position: 'relative' }}>
+        <div id="spacer" style={{ height: totalHeight, position: 'relative' }}>
           <div
+            id="slice"
             style={{ position: 'absolute', top: offsetY, left: 0, right: 0 }}
           >
             {visibleItems.map((item, index) => (
